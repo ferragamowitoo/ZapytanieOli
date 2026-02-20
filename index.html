@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Czy zostaniesz ze mną do końca życia?</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    text-align: center;
+    overflow: hidden;
+}
+
+/* SERDUSZKA */
+.heart {
+    position: fixed;
+    color: rgba(255,255,255,0.8);
+    animation: floatUp 6s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh) scale(1); opacity: 1; }
+    to { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+
+.container {
+    margin-top: 60px;
+    position: relative;
+    z-index: 2;
+}
+
+img {
+    width: 200px;
+}
+
+h1 {
+    font-size: 38px;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+}
+
+.buttons {
+    margin-top: 40px;
+    position: relative;
+    width: 400px;
+    height: 200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    position: absolute;
+    transition: 0.2s;
+}
+
+#yesBtn {
+    background-color: #4CAF50;
+    color: white;
+    left: 50px;
+    top: 60px;
+}
+
+#noBtn {
+    background-color: #f44336;
+    color: white;
+    left: 200px;
+    top: 60px;
+}
+
+.hidden {
+    display: none;
+}
+
+.final-message {
+    font-size: 26px;
+    color: white;
+    margin-top: 30px;
+    padding: 20px;
+}
+
+/* CONFETTI */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- DŹWIĘKI -->
+<audio id="heartbeat" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_5f4e6f09fa.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="romantic">
+    <source src="https://cdn.pixabay.com/audio/2022/10/30/audio_946fce6b48.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="mainContent">
+    <img src="https://cdn.pixabay.com/photo/2016/03/31/19/14/ring-1295076_1280.png">
+    <h1>Czy zostaniesz ze mną do końca życia?</h1>
+
+    <div class="buttons" id="buttonArea">
+        <button id="yesBtn">TAK</button>
+        <button id="noBtn">NIE</button>
+    </div>
+</div>
+
+<div id="result" class="hidden">
+    <div class="final-message">
+        JEEJEJJEJEEJEJE MEGA SIE CIESZE <br>
+        NIE OPUSZCZE CIE NIGDY <br>
+        BARDZO CIE KOCHAM <br>
+        MEGA MI NA TOBIE ZALEZY ❤️
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const mainContent = document.getElementById("mainContent");
+const result = document.getElementById("result");
+const buttonArea = document.getElementById("buttonArea");
+const heartbeat = document.getElementById("heartbeat");
+const romantic = document.getElementById("romantic");
+
+let currentX = 200;
+let currentY = 60;
+
+/* Uruchom puls po pierwszym kliknięciu strony */
+document.body.addEventListener("click", function startHeartbeat() {
+    heartbeat.volume = 0.5;
+    heartbeat.play();
+    document.body.removeEventListener("click", startHeartbeat);
+});
+
+/* Uciekanie NIE */
+function moveButton() {
+    const areaWidth = buttonArea.clientWidth - noBtn.offsetWidth;
+    const areaHeight = buttonArea.clientHeight - noBtn.offsetHeight;
+
+    currentX += Math.random() * 140 - 70;
+    currentY += Math.random() * 80 - 40;
+
+    currentX = Math.max(0, Math.min(currentX, areaWidth));
+    currentY = Math.max(0, Math.min(currentY, areaHeight));
+
+    noBtn.style.left = currentX + "px";
+    noBtn.style.top = currentY + "px";
+}
+
+noBtn.addEventListener("click", function(e){
+    e.preventDefault();
+    moveButton();
+});
+
+/* CONFETTI */
+function createConfetti() {
+    for (let i = 0; i < 150; i++) {
+        const conf = document.createElement("div");
+        conf.classList.add("confetti");
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.backgroundColor =
+            "hsl(" + Math.random() * 360 + ", 100%, 50%)";
+        conf.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(conf);
+
+        setTimeout(() => conf.remove(), 5000);
+    }
+}
+
+/* SERDUSZKA */
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }, 500);
+}
+createHearts();
+
+/* Kliknięcie TAK */
+yesBtn.addEventListener("click", function() {
+    heartbeat.pause();
+    romantic.volume = 0.7;
+    romantic.play();
+
+    mainContent.classList.add("hidden");
+    result.classList.remove("hidden");
+    createConfetti();
+});
+</script>
+
+</body>
+</html>
